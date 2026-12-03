@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check if your area in Sabah has a water cut now or soon.">
+  <meta name="theme-color" content="#0b5cab">
+  <title>Ada Air? – Water cuts in Sabah</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%A7%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sample-banner" role="note">
+    <strong>Sample data</strong> — not real notices.
+  </div>
+
+  <header class="site-header">
+    <h1 class="logo">Ada Air?</h1>
+    <p class="tagline">Water cuts in your area, now and coming up</p>
+  </header>
+
+  <main class="container">
+    <noscript>
+      <p class="empty">Ada Air? needs JavaScript to show water cuts. Please turn it on and reload the page.</p>
+    </noscript>
+    <section class="area-bar" aria-label="Your area">
+      <div class="area-text">
+        <span class="area-label">Your area</span>
+        <span class="area-name" id="area-name">Finding your area…</span>
+        <span class="area-source" id="area-source"></span>
+      </div>
+      <button type="button" class="btn btn-secondary" id="change-area-btn">Change area</button>
+    </section>
+
+    <section class="answer answer-loading" id="answer" aria-live="polite">
+      <span class="answer-icon" id="answer-icon" aria-hidden="true">…</span>
+      <div>
+        <p class="answer-title" id="answer-title">Checking for water cuts…</p>
+        <p class="answer-detail" id="answer-detail">This takes a few seconds.</p>
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Notices">
+      <button type="button" class="tab" role="tab" id="tab-current"
+              aria-selected="true" aria-controls="panel-current">Now &amp; coming up</button>
+      <button type="button" class="tab" role="tab" id="tab-ended"
+              aria-selected="false" aria-controls="panel-ended" tabindex="-1">Ended (past 7 days)</button>
+    </div>
+
+    <section class="panel" role="tabpanel" id="panel-current" aria-labelledby="tab-current">
+      <ul class="notice-list" id="list-current"></ul>
+      <p class="empty" id="empty-current">No water cuts now or coming up.</p>
+      <div class="elsewhere" id="elsewhere-current" hidden>
+        <h2 class="elsewhere-title" id="elsewhere-current-title">Elsewhere</h2>
+        <ul class="notice-list" id="list-current-other"></ul>
+      </div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="panel-ended" aria-labelledby="tab-ended" hidden>
+      <ul class="notice-list" id="list-ended"></ul>
+      <p class="empty" id="empty-ended">No cuts ended in the past 7 days.</p>
+      <div class="elsewhere" id="elsewhere-ended" hidden>
+        <h2 class="elsewhere-title" id="elsewhere-ended-title">Elsewhere</h2>
+        <ul class="notice-list" id="list-ended-other"></ul>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="picker" id="picker" aria-labelledby="picker-title">
+    <div class="picker-head">
+      <h2 class="picker-title" id="picker-title">Choose your area</h2>
+      <button type="button" class="btn btn-close" id="picker-close" aria-label="Close">✕</button>
+    </div>
+    <div class="picker-body">
+      <p class="picker-reason" id="picker-reason" hidden></p>
+      <button type="button" class="btn btn-primary btn-wide" id="use-location-btn" hidden>📍 Use my location again</button>
+
+      <h3 class="picker-group">Kota Kinabalu</h3>
+      <div class="picker-grid" id="picker-kk"></div>
+
+      <h3 class="picker-group">Other districts</h3>
+      <div class="picker-grid" id="picker-districts"></div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>Your location stays on your phone. It is only used to pick your district.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
